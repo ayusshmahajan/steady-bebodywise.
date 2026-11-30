@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steady — Regimen Coach for Be Bodywise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, calm, a little clinical — a coach, not a shop.
+   IDEA: the regimen card a dermatologist hands you, turned into a daily companion.
+   PICTURE: the 90-day journey ring and today's anchored checklist, live.
+   COLOUR and TYPE: aubergine ink, blush ground, rose accent, sage for progress; Outfit + Inter.
+   LAYOUT: phone-width app centred; on wide screens a side panel maps Round 1 insights to features. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbeef1,#1b0f1e);--card:light-dark(#ffffff,#28172c);--ink:light-dark(#2b1530,#f6e9f0);
+--mute:light-dark(#76607a,#bba6be);--line:light-dark(#efd9e0,#3c2741);--rose:light-dark(#d6336c,#ff6b9a);
+--rose2:light-dark(#fde2ea,#4a1f34);--sage:light-dark(#2f8f6b,#5fd3a5);--sage2:light-dark(#dff3ea,#173a2e);
+--amber:light-dark(#a35a00,#ffbe5c);--amber2:light-dark(#fff1dc,#3d2a10);--plum:light-dark(#2b1530,#140a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:28px}h2{font-size:21px}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(0,460px);justify-content:center;gap:40px;padding:24px 16px 0}
+@media(min-width:1000px){.wrap{grid-template-columns:minmax(0,460px) minmax(0,420px);align-items:start;padding-top:40px}}
+.app{background:var(--bg);border-radius:28px;position:relative;padding-bottom:96px;min-height:80vh}
+@media(min-width:1000px){.app{background:var(--card);box-shadow:0 30px 80px -30px #2b153055;border:1px solid var(--line);padding:22px 18px 96px}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}.top .row{gap:8px}
+.brand{font:700 22px Outfit,sans-serif;display:flex;align-items:center;gap:8px}
+.brand i{flex:none;width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--rose) 0 70%,var(--rose2) 0);display:inline-block}
+.sub{color:var(--mute);font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;font-size:13px;font-weight:600;background:var(--rose2);color:var(--rose);white-space:nowrap}
+.chip.g{background:var(--sage2);color:var(--sage)}.chip.a{background:var(--amber2);color:var(--amber)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+@media(min-width:1000px){.app .card{background:var(--bg)}}
+.btn{border:0;border-radius:14px;padding:12px 16px;min-height:44px;font-weight:600;background:var(--rose);color:#fff}
+.btn.ghost{background:transparent;color:var(--rose);border:1.5px solid var(--rose)}
+.btn.sm{padding:8px 12px;min-height:38px;font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.hero{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
+.ring{width:120px;height:120px}
+.big{font:700 34px Outfit,sans-serif}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.tick{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;display:grid;place-items:center}
+.tick.on{background:var(--sage);border-color:var(--sage);color:#fff}
+.tick svg{width:22px;height:22px}
+.slot{font-size:12px;font-weight:600;color:var(--mute);margin:14px 0 2px;text-transform:none}
+.note{font-size:14px;color:var(--mute)}
+.banner{border-radius:16px;padding:14px;margin-bottom:14px;font-size:15px}
+.banner.a{background:var(--amber2)}.banner.r{background:var(--rose2)}.banner.g{background:var(--sage2)}
+.banner b{display:block;margin-bottom:4px}
+ul.clean{margin:6px 0 0;padding-left:18px}ul.clean li{margin:3px 0}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar>span{display:block;height:100%;background:var(--sage);border-radius:9px}
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(28px,1fr));gap:6px;align-items:end;height:130px;margin-top:10px}
+.weeks div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mute);gap:4px}
+.weeks span{width:100%;background:var(--sage);border-radius:6px 6px 2px 2px;min-height:3px}
+.weeks span.low{background:var(--amber)}
+nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(440px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);background:var(--plum);border-radius:22px;padding:6px;z-index:5;box-shadow:0 12px 30px -10px #0006}
+@media(min-width:1000px){nav.tabs{left:calc(50% - 230px);width:430px;bottom:24px}}
+nav.tabs a{color:#cdb8d0;text-decoration:none;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;border-radius:16px;min-height:44px}
+nav.tabs a svg{width:20px;height:20px}
+nav.tabs a.on{background:#ffffff1f;color:#fff}
+.field{display:grid;gap:6px;margin:12px 0}
+.field label{font-weight:600;font-size:14px}
+select,input[type=text],input[type=number],textarea{width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:16px;min-height:44px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;min-height:44px;font-size:14px;text-align:left}
+.opt.on{border-color:var(--rose);background:var(--rose2);color:var(--ink)}
+.fit{border-left:0}
+.fit .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}.fit .head .chip{flex:none}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:10px;font-size:14px}
+@media(max-width:420px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols h4{margin:0 0 2px;font-size:13px;color:var(--mute)}
+.msgs{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.msg{padding:10px 13px;border-radius:16px;max-width:88%;font-size:15px;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:var(--rose);color:#fff;border-bottom-right-radius:4px}
+.msg.b{align-self:flex-start;background:var(--rose2);border-bottom-left-radius:4px}
+.side{position:sticky;top:30px;display:none}
+@media(min-width:1000px){.side{display:block}}
+.side h2{font-size:30px;margin-bottom:10px}
+.map{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+.map td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}
+.map td:first-child{font-weight:600;width:42%}
+.sheet{position:fixed;inset:0;background:#1b0f1ecc;z-index:20;display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sheet .in{background:var(--card);width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px 28px}
+@media(min-width:700px){.sheet{align-items:center}.sheet .in{border-radius:24px}}
+.dots{display:flex;gap:6px;margin:6px 0 4px}.dots i{height:6px;flex:1;border-radius:6px;background:var(--line)}.dots i.on{background:var(--rose)}
+.sample{font-size:12px;color:var(--mute);margin-top:8px}
+.view{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view{animation:none}}
+.nowrap{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="app" id="app" aria-live="polite"></main>
+  <aside class="side" id="side"></aside>
+</div>
+<nav class="tabs" id="tabs" aria-label="Sections"></nav>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Set up your regimen"><div class="in" id="sheetIn"></div></div>
+
+<script>
+{
+/* ---------- Catalogue (illustrative; to be replaced by Mosaic's catalogue and doctor-reviewed copy) ---------- */
+const CAT={
+ gummy:{name:'Biotin Hair Gummies',short:'Hair gummies',unit:'gummies',pack:60,perUse:1,freq:'daily',slot:'Evening',concern:'hair',weeks:[8,12],
+  does:['Daily nutrition support for hair','Easy, tasty format that is simple to keep up'],
+  not:['Not an overnight fix: hair grows in cycles, so judge it after 8–12 weeks','Will not replace a doctor\'s check for sudden or patchy hair loss'],
+  anchors:['With the meal I never skip','After brushing my teeth at night','With my evening tea','With breakfast']},
+ wash:{name:'1% Salicylic Acid Body Wash',short:'Salicylic wash',unit:'ml',pack:250,perUse:6,freq:'daily-not-scrub',slot:'Morning',concern:'acne',weeks:[4,8],
+  does:['Helps mild body acne, bumps and ingrown hair','Gentle enough for daily showers'],
+  not:['A 1% wash on its own is unlikely to clear severe, painful or widespread acne','Do not pair with a physical scrub on the same day'],
+  anchors:['Morning shower','Evening shower','Post-gym shower']},
+ rollon:{name:'Underarm Roll-On (pigmentation)',short:'Underarm roll-on',unit:'ml',pack:50,perUse:1,freq:'daily',slot:'Night',concern:'underarm',weeks:[6,12],
+  does:['Works on underarm darkening and uneven tone over weeks'],
+  not:['It is not an antiperspirant: it will not stop sweat or odour','Results are gradual, so skipping on going-out days slows them'],
+  anchors:['Before bed','After my night shower','After removing make-up']},
+ scrub:{name:'Body Scrub',short:'Body scrub',unit:'g',pack:200,perUse:15,freq:'twice-weekly',slot:'Evening',concern:'texture',weeks:[4,8],
+  does:['Smoother texture, helps with dull or rough skin'],
+  not:['More is not better: 1–2 times a week is enough','Skip actives (salicylic/AHA) on scrub days'],
+  anchors:['Sunday shower','Wednesday shower']},
+ spf:{name:'Ultra-Light Sunscreen',short:'Sunscreen',unit:'g',pack:50,perUse:1.5,freq:'daily',slot:'Morning',concern:'sun',weeks:[2,4],
+  does:['Daytime protection against tan and sun damage in a light texture'],
+  not:['No need at night: sunscreen protects during daylight','Feels drying in winter if used without a moisturiser underneath'],
+  anchors:['After brushing in the morning','Before leaving home']},
+ ahabha:{name:'AHA-BHA Shower Gel',short:'AHA-BHA gel',unit:'ml',pack:250,perUse:6,freq:'daily-not-scrub',slot:'Morning',concern:'kp',weeks:[6,12],
+  does:['Gradually smooths rough, bumpy "strawberry" skin'],
+  not:['KP improves slowly: give it 6–12 weeks with a moisturiser','Not for broken or sunburnt skin'],
+  anchors:['Morning shower','Evening shower']},
+ lotion:{name:'Body Lotion',short:'Body lotion',unit:'ml',pack:200,perUse:4,freq:'daily',slot:'Night',concern:'dry',weeks:[1,2],
+  does:['Keeps skin hydrated, especially after actives or in dry weather'],
+  not:['Works best on damp skin within a few minutes of a shower'],
+  anchors:['Right after my shower','Before bed']}
+};
+const CONCERNS={hair:'Hair fall or thinning',acne:'Body acne and bumps',underarm:'Underarm darkening',kp:'Rough "strawberry" skin',sun:'Tan and sun protection',texture:'Dull, rough texture',dry:'Dry skin'};
+const SEV={mild:'Mild',moderate:'Moderate',severe:'Severe'};
+const SEVHELP={mild:'Occasional, small, not painful',moderate:'Regular, noticeable, bothers me',severe:'Painful, widespread, sudden or not improving'};
+const CHANNELS=['Amazon','Flipkart','Nykaa','Be Bodywise website or app','Offline store'];
+/* season by city and month: 0=Jan */
+const CITIES={
+ 'Bengaluru':m=>m>=10||m<=1?'dry':m<=4?'hot':'monsoon','Mumbai':m=>m>=5&&m<=8?'monsoon':'humid','Delhi':m=>m===11||m<=1?'dry':m>=2&&m<=5?'hot':'humid',
+ 'Chennai':m=>m>=9&&m<=11?'monsoon':'humid','Hyderabad':m=>m>=10||m<=1?'dry':m<=4?'hot':'monsoon','Kolkata':m=>m===11||m<=1?'dry':m>=5&&m<=8?'monsoon':'humid',
+ 'Pune':m=>m>=10||m<=1?'dry':m<=4?'hot':'monsoon','Imphal':m=>m>=10||m<=2?'dry':m>=5&&m<=8?'monsoon':'humid'};
+const SEASON={
+ dry:{label:'Dry and cool',tips:['Moisturiser first, then sunscreen in the morning','Cut the scrub to once a week if skin stings','Lotion within 3 minutes of every shower']},
+ hot:{label:'Hot and sunny',tips:['Reapply sunscreen if you are out after lunch','Light textures only; skip heavy lotion in the day']},
+ humid:{label:'Warm and humid',tips:['Shower after workouts to keep bumps down','Use a regular deodorant in the day for odour; keep the roll-on for night']},
+ monsoon:{label:'Monsoon',tips:['Dry skin folds well to avoid bumps','Sunscreen still matters on cloudy days']}};
+
+/* ---------- Dates ---------- */
+const DAY=864e5;
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const addD=(d,n)=>new Date(d.getTime()+n*DAY);
+const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const daysBetween=(a,b)=>Math.round((b-a)/DAY);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- State ---------- */
+const KEY='steady-v1';
+function demo(){
+ const t=today(),start=addD(t,-34);
+ const s={demo:true,name:'Ananya',city:'Bengaluru',channel:'Amazon',college:true,
+  concerns:{hair:'moderate',acne:'severe',underarm:'mild'},
+  products:[{id:'gummy',start:dk(start),pack:60,perUse:1,anchor:'With breakfast'},
+   {id:'wash',start:dk(addD(start,6)),pack:250,perUse:6,anchor:'Morning shower'},
+   {id:'rollon',start:dk(addD(start,6)),pack:50,perUse:1,anchor:'Before bed'}],
+  log:{},checkins:[{d:dk(addD(t,-21)),score:2,note:'No change yet'},{d:dk(addD(t,-7)),score:3,note:'Less hair on the pillow?'}],outing:{}};
+ for(let i=34;i>=1;i--){const d=addD(t,-i),w=d.getDay(),k=dk(d);s.log[k]={};
+  // college mornings (Mon–Wed) break the breakfast anchor
+  if(!(w>=1&&w<=3)||(i>10&&i%5===0))s.log[k].gummy=true;
+  if(i<=28&&(i%7!==2))s.log[k].wash=true;
+  if(i<=28&&w!==5&&w!==6&&i!==1)s.log[k].rollon=true;}
+ return s}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||demo()}catch(e){S=demo()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- Model ---------- */
+const P=id=>CAT[id];
+const month=()=>today().getMonth();
+const seasonKey=()=>(CITIES[S.city]||CITIES.Bengaluru)(month());
+const has=id=>S.products.some(p=>p.id===id);
+function scheduled(p,d){const f=P(p.id).freq,w=d.getDay();
+ if(new Date(p.start)>d)return false;
+ if(f==='twice-weekly')return w===0||w===3;
+ if(f==='daily-not-scrub')return !(has('scrub')&&(w===0||w===3));
+ return true}
+const done=(k,id)=>!!(S.log[k]&&S.log[k][id]);
+function stats(p,days=14){let sch=0,ok=0;const t=today();
+ for(let i=1;i<=days;i++){const d=addD(t,-i);if(scheduled(p,d)){sch++;if(done(dk(d),p.id))ok++}}
+ return{sch,ok,rate:sch?ok/sch:1}}
+function used(p){let n=0;for(const k in S.log)if(S.log[k][p.id]&&k>=p.start)n++;return n}
+function supply(p){const c=P(p.id),uses=Math.floor(p.pack/p.perUse),u=used(p),left=Math.max(0,uses-u);
+ const st=stats(p,14),perWeekSched=c.freq==='twice-weekly'?2:7,pace=Math.max(.5,st.rate*perWeekSched);
+ const daysLeft=Math.round(left/pace*7),run=addD(today(),daysLeft),reorder=addD(run,-7);
+ const plannedDays=Math.round(uses/perWeekSched*7),actualDays=Math.round(uses/pace*7);
+ return{uses,u,left,pace,daysLeft,run,reorder,plannedDays,actualDays}}
+function journeyStart(){return S.products.reduce((m,p)=>p.start<m?p.start:m,S.products[0]?S.products[0].start:dk(today()))}
+function fit(p){const c=P(p.id),sev=S.concerns[c.concern];
+ if(sev==='severe')return{k:'consult',label:'See a doctor first',why:`You marked ${CONCERNS[c.concern].toLowerCase()} as severe. ${c.not[0]}. A free consult can match you to the right strength.`};
+ if(!sev)return{k:'gap',label:'Check the match',why:`This targets ${CONCERNS[c.concern].toLowerCase()}, which you did not list as a concern. Was it bought for something else?`};
+ if(p.id==='rollon')return{k:'gap',label:'Know what it does',why:c.not[0]+'. Use it at night, and a regular deodorant on going-out days.'};
+ if(p.id==='spf'&&seasonKey()==='dry')return{k:'gap',label:'Adjust for the season',why:'Dry weather: apply moisturiser first so the sunscreen does not feel tight. Keep using it in the day.'};
+ return{k:'good',label:'Good match',why:`Right product for ${SEV[sev].toLowerCase()} ${CONCERNS[c.concern].toLowerCase()}. Judge it at week ${c.weeks[1]}.`}}
+function weakAnchor(p){if(p.anchorSet&&daysBetween(new Date(p.anchorSet),today())<7)return 0;const t=today();let miss=0,sch=0;for(let i=1;i<=7;i++){const d=addD(t,-i);if(scheduled(p,d)){sch++;if(!done(dk(d),p.id))miss++}}return sch>=4&&miss>=3?miss:0}
+
+/* ---------- Icons ---------- */
+const I={check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
+ plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>',
+ supply:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3h8v4l2 3v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V10l2-3z"/><path d="M6 13h12"/></svg>',
+ progress:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 16v-4M12 16V8M17 16v-7"/></svg>',
+ coach:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5h14v10H9l-4 4z"/></svg>'};
+const TABS=[['today','Today'],['plan','My fit'],['supply','Supply'],['progress','Progress'],['coach','Coach']];
+
+/* ---------- Views ---------- */
+const app=document.getElementById('app');
+function header(title,sub){return `<div class="top"><div><div class="brand"><i aria-hidden="true"></i>Steady <span class="sub" style="font-weight:500">for Be Bodywise</span></div></div>
+ <div class="row"><span class="chip">${esc(S.city)}: ${SEASON[seasonKey()].label}</span><button class="btn ghost sm" data-act="setup">${S.demo?'Start mine':'Edit'}</button></div></div>
+ <h1>${title}</h1>${sub?`<p class="sub" style="margin:6px 0 16px">${sub}</p>`:''}`}
+function guide(){return S.demo?`<div class="card" style="background:var(--plum);color:#fbeef1;border:0"><h3 style="color:#fff">Try it in 60 seconds</h3><ol style="margin:8px 0 0;padding-left:20px;font-size:15px"><li>Below, see how a missed habit triggers a better anchor. Tap “Switch”.</li><li>Open <a href="#plan" style="color:#ffb3cb">My fit</a>: a severe concern is sent to a doctor, not sold a stronger product.</li><li>Open <a href="#supply" style="color:#ffb3cb">Supply</a>: skipped days quietly stretch the pack.</li><li>Tap <b>Start mine</b> to build your own plan in three steps.</li></ol></div>`:''}
+function demoLine(){return S.demo?'<p class="sample">Sample profile (a fictional student in Bengaluru, on day 35 of 90). Tap “Start mine” to set up your own.</p>':''}
+
+function vToday(){const t=today(),k=dk(t),js=new Date(journeyStart()),day=Math.min(90,daysBetween(js,t)+1),pct=day/90;
+ const due=S.products.filter(p=>scheduled(p,t));const doneN=due.filter(p=>done(k,p.id)).length;
+ const R=52,C=2*Math.PI*R;
+ const milestone=day<15?'Building the habit. Nothing visible yet is normal.':day<43?'Consistency phase. This is where most people quit too early.':day<71?'Results window opening for most products.':'Judgement window: compare with your week-1 notes.';
+ let nudges='';
+ // missed yesterday
+ const y=addD(t,-1),missed=S.products.filter(p=>scheduled(p,y)&&!done(dk(y),p.id));
+ if(missed.length)nudges+=`<div class="banner a"><b>Missed yesterday: ${missed.map(p=>esc(P(p.id).short)).join(', ')}</b>No need to double up. Just do today’s step. One missed day does not reset your progress.</div>`;
+ for(const p of S.products.slice().sort((a,b)=>weakAnchor(b)-weakAnchor(a)).slice(0,1)){const m=weakAnchor(p);if(m){const alt=P(p.id).anchors.find(a=>a!==p.anchor);
+  nudges+=`<div class="banner r"><b>“${esc(p.anchor)}” missed ${m} of the last 7 days</b>Your ${esc(P(p.id).short.toLowerCase())} step is tied to a moment that keeps moving. Try a steadier anchor:<div class="row" style="margin-top:10px"><button class="btn sm" data-act="anchor" data-id="${p.id}" data-a="${esc(alt)}">Switch to “${esc(alt)}”</button></div></div>`}}
+ const out=S.outing[k];
+ const slots=['Morning','Day','Evening','Night'];
+ const list=slots.map(sl=>{const items=due.filter(p=>P(p.id).slot===sl);if(!items.length)return'';
+  return `<div class="slot">${sl}</div>`+items.map(p=>{const on=done(k,p.id);return `<div class="step"><button class="tick ${on?'on':''}" data-act="tick" data-id="${p.id}" aria-pressed="${on}" aria-label="Mark ${esc(P(p.id).short)} done">${on?I.check:''}</button><div><b>${esc(P(p.id).short)}</b><div class="note">${esc(p.anchor)}</div></div></div>`}).join('')}).join('');
+ return header(`Hi ${esc(S.name)}`,`${t.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}`)+guide()+
+ `<div class="card hero"><svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Day ${day} of 90"><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--rose)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-family="Outfit" font-weight="700" font-size="28" fill="currentColor">${day}</text><text x="60" y="78" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">of 90 days</text></svg>
+ <div><h2>${doneN} of ${due.length} done today</h2><p class="note" style="margin:6px 0 0">${milestone}</p></div></div>`+
+ nudges+`<div class="card"><div class="row between"><h3>Today’s routine</h3><span class="note">Tap to log</span></div>${list||'<p class="note">Nothing scheduled today.</p>'}</div>`+
+ `<div class="card"><div class="row between"><h3>Going out today?</h3><button class="btn ${out?'':'ghost'} sm" data-act="outing">${out?'Yes, going out':'Plan for it'}</button></div>${out?`<ul class="clean note">${has('rollon')?'<li>Keep the roll-on for tonight. For the day, use a regular deodorant: the roll-on is not made to stop sweat.</li>':''}${has('spf')?'<li>Carry sunscreen and reapply after 2–3 hours outdoors.</li>':''}<li>Still log tonight’s steps when you are back. Late is fine.</li></ul>`:'<p class="note" style="margin:6px 0 0">Social days are when routines break. Plan them so they do not.</p>'}</div>`+demoLine()}
+
+function vPlan(){const sk=seasonKey(),fits=S.products.map(p=>({p,f:fit(p)}));
+ const consult=fits.some(x=>x.f.k==='consult');
+ const chip={good:'g',gap:'a',consult:''};
+ return header('Is this the right product for you?',`Bought on ${esc(S.channel)}. We matched each product to your concern, its severity and your weather.`)+
+ (consult?`<div class="banner r"><b>A doctor should look at this first</b>One of your concerns is severe. Entry-strength products often feel like they “don’t work” on severe concerns. A free consult with a Be Bodywise doctor can match the right strength.<div class="row" style="margin-top:10px"><a class="btn sm" style="text-decoration:none" href="https://bebodywise.com" target="_blank" rel="noopener">Book a free consult</a></div></div>`:'')+
+ fits.map(({p,f})=>{const c=P(p.id);return `<div class="card fit"><div class="head"><div><h3>${esc(c.name)}</h3><div class="note">For ${esc(CONCERNS[c.concern].toLowerCase())}${S.concerns[c.concern]?' · '+SEV[S.concerns[c.concern]]:''}</div></div><span class="chip ${chip[f.k]}">${f.label}</span></div>
+ <p style="margin:10px 0 0;font-size:15px">${esc(f.why)}</p>
+ <div class="cols"><div><h4>What it does</h4><ul class="clean">${c.does.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>What it won’t do</h4><ul class="clean">${c.not.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+ <p class="note" style="margin:10px 0 0">Expect to judge it at <b class="nowrap">week ${c.weeks[0]}–${c.weeks[1]}</b>.</p></div>`}).join('')+
+ `<div class="card"><h3>This season in ${esc(S.city)}: ${SEASON[sk].label}</h3><ul class="clean">${SEASON[sk].tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${has('scrub')&&(has('wash')||has('ahabha'))?'<p class="note">Your schedule already skips the active wash on scrub days (Wednesday and Sunday).</p>':''}</div>`+
+ `<p class="sample">Product guidance is illustrative and would be written and reviewed by Mosaic’s in-house doctors before launch.</p>`}
+
+function vSupply(){return header('Will it last?','Pack life is worked out from how often you actually use it, not the label.')+
+ S.products.map(p=>{const c=P(p.id),s=supply(p),soon=s.daysLeft<=10,pctLeft=s.left/s.uses;
+ const stretch=s.actualDays>s.plannedDays*1.25;
+ return `<div class="card"><div class="row between"><h3>${esc(c.short)}</h3><span class="chip ${soon?'a':'g'}">${soon?'Reorder now':'Runs out '+fmt(s.run)}</span></div>
+ <div class="bar" style="margin:12px 0 6px" role="img" aria-label="${Math.round(pctLeft*100)}% left"><span style="width:${Math.round(pctLeft*100)}%"></span></div>
+ <div class="row between note"><span>About ${s.left} of ${s.uses} uses left</span><span>${s.pace.toFixed(1)} uses a week</span></div>
+ ${stretch?`<div class="banner a" style="margin:12px 0 0"><b>Your pack is stretching from ${s.plannedDays} to ${s.actualDays} days</b>That sounds like savings, but it means you reach the week-${c.weeks[1]} results point later. Hitting your anchor daily gets you there on time.</div>`:''}
+ <div class="row" style="margin-top:12px"><label class="note" for="pk-${p.id}">Pack size (${c.unit})</label><input id="pk-${p.id}" type="number" min="1" value="${p.pack}" data-act="pack" data-id="${p.id}" style="width:110px"></div>
+ <div class="row" style="margin-top:12px"><a class="btn ${soon?'':'ghost'} sm" style="text-decoration:none" href="https://bebodywise.com" target="_blank" rel="noopener">Reorder by ${fmt(s.reorder)}</a><span class="note">Direct from Be Bodywise, delivered before you run out</span></div></div>`}).join('')+
+ `<p class="sample">Uses per pack are estimates (for example about 6 ml of body wash per shower) and can be edited.</p>`}
+
+function vProgress(){const t=today(),js=new Date(journeyStart()),wk=Math.max(1,Math.ceil((daysBetween(js,t)+1)/7));
+ const weeks=[];for(let w=0;w<Math.min(wk,13);w++){let sch=0,ok=0;for(let i=0;i<7;i++){const d=addD(js,w*7+i);if(d>t)break;for(const p of S.products)if(scheduled(p,d)){sch++;if(done(dk(d),p.id))ok++}}weeks.push(sch?ok/sch:0)}
+ const avg=weeks.length?weeks.reduce((a,b)=>a+b,0)/weeks.length:0;
+ return header('Your 90 days so far',`Week ${Math.min(wk,13)} of 13 · average ${Math.round(avg*100)}% of steps done`)+
+ `<div class="card"><h3>Steps done each week</h3><div class="weeks" role="img" aria-label="Weekly completion">${weeks.map((r,i)=>`<div><span class="${r<.75?'low':''}" style="height:${Math.max(3,r*100)}%"></span>W${i+1}</div>`).join('')}</div><p class="note">Amber weeks are under 75%. Below that, most actives and supplements take noticeably longer to show results.</p></div>`+
+ S.products.map(p=>{const c=P(p.id),st=stats(p,14),w=Math.ceil((daysBetween(new Date(p.start),t)+1)/7);
+  return `<div class="card"><div class="row between"><h3>${esc(c.short)}</h3><span class="chip ${st.rate>=.75?'g':'a'}">${Math.round(st.rate*100)}% last 2 weeks</span></div><div class="bar" style="margin-top:10px"><span style="width:${Math.min(100,w/c.weeks[1]*100)}%"></span></div><p class="note" style="margin:6px 0 0">Week ${w} of the ${c.weeks[0]}–${c.weeks[1]} week window</p></div>`}).join('')+
+ `<div class="card"><h3>Weekly check-in</h3><p class="note">A quick score now stops you judging the product on a bad-skin day later.</p>
+ <form id="ci"><div class="opts" role="radiogroup" aria-label="How do things look">${[1,2,3,4,5].map(n=>`<button type="button" class="opt" data-score="${n}" role="radio" aria-checked="false">${n}</button>`).join('')}</div>
+ <div class="field"><label for="cin">Anything you noticed?</label><input id="cin" type="text" maxlength="120" placeholder="e.g. fewer bumps on my back"></div><button class="btn sm" type="submit">Save check-in</button></form>
+ ${S.checkins.slice().reverse().map(c=>`<div class="step" style="grid-template-columns:70px minmax(0,1fr)"><b>${fmt(new Date(c.d))}</b><div>${'●'.repeat(c.score)}${'○'.repeat(5-c.score)} <span class="note">${esc(c.note||'')}</span></div></div>`).join('')}</div>`}
+
+let chat=[];
+function vCoach(){const qs=['I missed 3 days of gummies. Should I take extra?','Can I use the salicylic wash and the scrub on the same day?','My skin feels tight in winter. What do I change?','It has been 4 weeks and nothing has changed.'];
+ return header('Ask your coach','Answers use your products, your weather and your log. Anything medical goes to a doctor.')+
+ `<div class="card"><div class="msgs" id="msgs">${chat.length?chat.map(m=>`<div class="msg ${m.r}">${esc(m.t)}</div>`).join(''):'<div class="msg b">Hi! I know your routine and how this week has gone. Ask me anything about using your products.</div>'}</div>
+ <div class="opts" style="margin-bottom:10px">${qs.map(q=>`<button class="opt" data-act="ask" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+ <form id="cf" class="row" style="flex-wrap:nowrap"><input id="cq" type="text" placeholder="Type a question" aria-label="Question"><button class="btn" type="submit">Ask</button></form>
+ <p class="sample" id="aimode">Coach runs on simple rules until AI is available on this device.</p></div>`}
+
+function render(){const v=(location.hash||'#today').slice(1);const map={today:vToday,plan:vPlan,supply:vSupply,progress:vProgress,coach:vCoach};const f=map[v]||vToday;
+ app.innerHTML=`<div class="view">${f()}</div>`;
+ document.getElementById('tabs').innerHTML=TABS.map(([h,l])=>`<a href="#${h}" class="${(map[v]?v:'today')===h?'on':''}">${I[h]}${l}</a>`).join('');
+ if(v==='coach')setAiNote();}
+
+/* ---------- Coach ---------- */
+let samp=null;
+const aiReady=(async()=>{try{if(window.claude&&claude.use){samp=await claude.use('sample')}}catch(e){samp=null}if(location.hash==='#coach')setAiNote()})();
+function setAiNote(){const n=document.getElementById('aimode');if(n)n.textContent=samp?'Powered by Claude. Not a substitute for a doctor.':'Coach runs on built-in rules here. With AI enabled, it answers free-form questions.'}
+function context(){return JSON.stringify({city:S.city,season:SEASON[seasonKey()].label,boughtOn:S.channel,concerns:S.concerns,
+ products:S.products.map(p=>({name:P(p.id).name,anchor:p.anchor,adherenceLast14Days:Math.round(stats(p).rate*100)+'%',week:Math.ceil((daysBetween(new Date(p.start),today())+1)/7),resultsWindowWeeks:P(p.id).weeks,doesNot:P(p.id).not}))})}
+function rules(q){q=q.toLowerCase();
+ if(/miss|forgot|skip|extra|double/.test(q))return'Don’t double up. Just take today’s dose at your usual anchor and carry on. A few missed days slow things slightly but don’t reset you. If misses keep happening at the same time of day, switch your anchor on the Today tab to a moment that never moves, like brushing your teeth at night.';
+ if(/scrub|same day|together|exfoliat/.test(q))return'Keep them on separate days. On scrub days (Wednesday and Sunday in your plan), use a plain cleanser instead of the salicylic or AHA-BHA wash, and moisturise afterwards. Using both together can over-exfoliate and irritate.';
+ if(/winter|dry|tight|cold|season/.test(q))return`It is ${SEASON[seasonKey()].label.toLowerCase()} in ${S.city} now. ${SEASON[seasonKey()].tips.join('. ')}. Keep sunscreen in the day: just put moisturiser underneath it.`;
+ if(/nothing|no change|not work|results|weeks/.test(q)){const p=S.products[0];return`Most of your products need ${P(p.id).weeks[0]}–${P(p.id).weeks[1]} weeks of steady use, and your last two weeks were at ${Math.round(stats(p).rate*100)}% for ${P(p.id).short.toLowerCase()}. Keep your weekly check-ins so you can compare honestly at week ${P(p.id).weeks[1]}. If a concern is severe or getting worse, book a doctor consult rather than waiting.`}
+ if(/sweat|odou?r|smell|deo/.test(q))return'The underarm roll-on works on darkening, not sweat. Use it at night and a regular deodorant during the day, especially on going-out days.';
+ return'I can help with timing, combining products, missed days and seasonal changes. For anything that hurts, spreads or worries you, please book a free doctor consult.'}
+async function ask(q){if(!q.trim())return;chat.push({r:'u',t:q});chat.push({r:'b',t:'…'});render();scrollMsgs();
+ const i=chat.length-1;
+ if(samp){try{const prompt=`You are "Steady", a friendly regimen coach for a customer of Be Bodywise (an Indian women's wellness brand). Use UK English, 2–4 short sentences, no markdown. Use only the customer context below. Never diagnose; if something sounds severe, painful, spreading or medical, recommend a free consult with a Be Bodywise doctor. Never advise taking extra supplement doses. Customer context: ${context()}\n\nQuestion: ${q}`;
+  const r=await samp(prompt,{modelTier:'quick',cache:false,onText:({text})=>{chat[i].t=text;const m=document.querySelectorAll('.msg');if(m.length)m[m.length-1].textContent=text}});
+  chat[i].t=r.text||rules(q)}catch(e){chat[i].t=rules(q)}}
+ else chat[i].t=rules(q);
+ render();scrollMsgs()}
+function scrollMsgs(){const m=document.getElementById('msgs');if(m&&m.lastElementChild)m.lastElementChild.scrollIntoView({block:'nearest'})}
+
+/* ---------- Setup sheet ---------- */
+const sheet=document.getElementById('sheet'),sin=document.getElementById('sheetIn');
+let draft=null,stepN=0;
+function openSetup(){draft={name:S.demo?'':S.name,city:S.city,channel:S.channel,concerns:S.demo?{}:{...S.concerns},products:S.demo?[]:S.products.map(p=>({...p}))};stepN=0;sheet.classList.add('open');drawSetup()}
+function drawSetup(){const dots=`<div class="dots">${[0,1,2].map(i=>`<i class="${i<=stepN?'on':''}"></i>`).join('')}</div>`;let b='';
+ if(stepN===0)b=`<h2>What did you buy?</h2><p class="note">Scanned the code inside your pack? You are in the right place. Pick everything you are using.</p>
+  <div class="opts" style="margin-top:12px">${Object.keys(CAT).map(id=>`<button class="opt ${draft.products.some(p=>p.id===id)?'on':''}" data-prod="${id}">${esc(CAT[id].name)}</button>`).join('')}</div>
+  <div class="field"><label for="ch">Where did you buy it?</label><select id="ch">${CHANNELS.map(c=>`<option ${c===draft.channel?'selected':''}>${esc(c)}</option>`).join('')}</select></div>`;
+ if(stepN===1){const need=[...new Set(draft.products.map(p=>CAT[p.id].concern))];
+  b=`<h2>How bad is each concern?</h2><p class="note">Be honest. Severe concerns need a doctor’s eye, not just a stronger product.</p>`+
+  need.map(c=>`<div class="field"><label>${CONCERNS[c]}</label><div class="opts">${Object.keys(SEV).map(s=>`<button class="opt ${draft.concerns[c]===s?'on':''}" data-con="${c}" data-sev="${s}"><b>${SEV[s]}</b><br><span class="note">${SEVHELP[s]}</span></button>`).join('')}</div></div>`).join('')}
+ if(stepN===2)b=`<h2>Fit it into your day</h2><div class="field"><label for="nm">Your first name</label><input id="nm" type="text" maxlength="30" value="${esc(draft.name)}"></div>
+  <div class="field"><label for="ct">City (for weather)</label><select id="ct">${Object.keys(CITIES).map(c=>`<option ${c===draft.city?'selected':''}>${c}</option>`).join('')}</select></div>`+
+  draft.products.map(p=>`<div class="field"><label for="an-${p.id}">${esc(CAT[p.id].short)}: tie it to a moment you never skip</label><select id="an-${p.id}">${CAT[p.id].anchors.map(a=>`<option ${a===p.anchor?'selected':''}>${esc(a)}</option>`).join('')}</select></div>`).join('');
+ const can=stepN===0?draft.products.length>0:stepN===1?[...new Set(draft.products.map(p=>CAT[p.id].concern))].every(c=>draft.concerns[c]):true;
+ sin.innerHTML=dots+b+`<div class="row between" style="margin-top:18px"><button class="btn ghost" data-s="${stepN?'back':'close'}">${stepN?'Back':'Cancel'}</button><button class="btn" data-s="next" ${can?'':'disabled style="opacity:.5"'}>${stepN===2?'Build my plan':'Next'}</button></div>`}
+function readSetup(){if(stepN===0){const c=document.getElementById('ch');if(c)draft.channel=c.value}
+ if(stepN===2){const n=document.getElementById('nm');draft.name=(n&&n.value.trim())||'there';draft.city=document.getElementById('ct').value;draft.products.forEach(p=>{const a=document.getElementById('an-'+p.id);if(a)p.anchor=a.value})}}
+sin.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.prod){readSetup();const id=t.dataset.prod,ix=draft.products.findIndex(p=>p.id===id);
+  if(ix>=0)draft.products.splice(ix,1);else draft.products.push({id,start:dk(today()),pack:CAT[id].pack,perUse:CAT[id].perUse,anchor:CAT[id].anchors[0]});drawSetup();return}
+ if(t.dataset.con){draft.concerns[t.dataset.con]=t.dataset.sev;drawSetup();return}
+ if(t.dataset.s==='close'){sheet.classList.remove('open');return}
+ if(t.dataset.s==='back'){readSetup();stepN--;drawSetup();return}
+ if(t.dataset.s==='next'){readSetup();if(stepN<2){stepN++;drawSetup();return}
+  const keep=draft.products.map(p=>{const old=S.demo?null:S.products.find(o=>o.id===p.id);return old?{...old,anchor:p.anchor}:p});
+  S={demo:false,name:draft.name,city:draft.city,channel:draft.channel,concerns:draft.concerns,products:keep,log:S.demo?{}:S.log,checkins:S.demo?[]:S.checkins,outing:S.demo?{}:S.outing};
+  save();sheet.classList.remove('open');location.hash='#plan';render()}});
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')sheet.classList.remove('open')});
+
+/* ---------- Events ---------- */
+app.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-score]');if(!t)return;
+ if(t.dataset.score){t.parentElement.querySelectorAll('.opt').forEach(o=>{o.classList.toggle('on',o===t);o.setAttribute('aria-checked',o===t)});return}
+ const a=t.dataset.act,k=dk(today());
+ if(a==='tick'){S.log[k]=S.log[k]||{};S.log[k][t.dataset.id]=!S.log[k][t.dataset.id];save();render()}
+ if(a==='anchor'){const p=S.products.find(p=>p.id===t.dataset.id);p.anchor=t.dataset.a;p.anchorSet=k;save();render()}
+ if(a==='outing'){S.outing[k]=!S.outing[k];save();render()}
+ if(a==='setup')openSetup();
+ if(a==='ask')ask(t.dataset.q)});
+app.addEventListener('change',e=>{const t=e.target;if(t.dataset.act==='pack'){const p=S.products.find(p=>p.id===t.dataset.id);const v=parseFloat(t.value);if(v>0){p.pack=v;save();render()}}});
+app.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='cf'){const q=document.getElementById('cq').value;ask(q)}
+ if(e.target.id==='ci'){const on=e.target.querySelector('.opt.on');if(!on)return;S.checkins.push({d:dk(today()),score:+on.dataset.score,note:document.getElementById('cin').value.trim()});save();render()}});
+window.addEventListener('hashchange',render);
+
+/* ---------- Side panel: how this answers Round 1 ---------- */
+document.getElementById('side').innerHTML=`<p class="chip">Mosaic Fellowship · Builder Round, Part 2</p>
+<h2 style="margin-top:14px">Steady: a regimen coach for marketplace buyers</h2>
+<p>Most Be Bodywise customers I spoke to bought on Amazon, skipped the brand’s guidance, and then blamed good products for slow results. Steady reaches them through a code inside every pack and fixes the three breaks I found.</p>
+<table class="map"><tr><td>Severe acne bought as a mild 1% wash</td><td>Severity triage on the “My fit” tab sends severe cases to a free doctor consult</td></tr>
+<tr><td>Roll-on expected to stop sweat</td><td>“What it won’t do” on every product, and a going-out plan</td></tr>
+<tr><td>Summer sunscreen dropped in a Bengaluru winter</td><td>City and month set the season; the plan adapts instead of stopping</td></tr>
+<tr><td>Gummies tied to breakfast, missed on college days</td><td>Habit anchors, and a nudge to switch when one fails 3 of 7 days</td></tr>
+<tr><td>A 60-day pack quietly stretching to 90+</td><td>Supply based on real use, with a reorder date direct from Be Bodywise</td></tr></table>
+<h3 style="margin-top:22px">What I would measure</h3>
+<ul class="clean"><li><b>North star:</b> share of new users still logging at day 90</li><li>Weekly step completion (target 75%+)</li><li>Marketplace buyers who place a direct reorder</li><li>Doctor consults booked from the severity check</li></ul>
+<p class="note" style="margin-top:18px">Built by Aayush Mahajan. A concept prototype, not an official Be Bodywise app. The sample profile and product guidance are illustrative.</p>`;
+
+
+render();
+}
+</script>
+</body>
+</html>
